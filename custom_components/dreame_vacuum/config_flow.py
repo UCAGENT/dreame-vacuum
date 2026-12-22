@@ -3,9 +3,6 @@
 from __future__ import annotations
 from typing import Any
 import re
-import zlib
-import base64
-import json
 import voluptuous as vol
 from collections.abc import Mapping
 from homeassistant.const import (
@@ -26,7 +23,8 @@ from homeassistant.config_entries import (
 )
 
 from . import frontend
-from .dreame import DreameVacuumProtocol, MAP_COLOR_SCHEME_LIST, MAP_ICON_SET_LIST, DEVICE_INFO, VERSION
+from .dreame import DreameVacuumProtocol, MAP_COLOR_SCHEME_LIST, MAP_ICON_SET_LIST, VERSION
+from .dreame.const import load_device_info
 from .const import (
     DOMAIN,
     CONF_NOTIFY,
@@ -774,7 +772,7 @@ class DreameVacuumFlowHandler(ConfigFlow, domain=DOMAIN):
     def load_devices(self):
         if self.models is None:
             self.models = {}
-            device_info = json.loads(zlib.decompress(base64.b64decode(DEVICE_INFO), zlib.MAX_WBITS | 32))
+            device_info = load_device_info()
             for k in device_info[3]:
                 info = device_info[0][device_info[3][k]]
                 if info:

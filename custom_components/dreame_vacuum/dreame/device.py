@@ -4,7 +4,6 @@ import time
 import json
 import re
 import copy
-import zlib
 import base64
 from datetime import datetime
 from random import randrange
@@ -118,7 +117,7 @@ from .types import (
     RestartableTimer,
 )
 from .const import (
-    DEVICE_INFO,
+    load_device_info,
     MAP_PARAMETER_NAME,
     MAP_REQUEST_PARAMETER_TYPE,
     STATE_UNKNOWN,
@@ -678,7 +677,7 @@ class DreameVacuumDevice:
                 _LOGGER.debug("Property %s Not Available", DreameVacuumProperty(did).name)
 
         if not self.capability.loaded:
-            self.capability.load(json.loads(zlib.decompress(base64.b64decode(DEVICE_INFO), zlib.MAX_WBITS | 32)))
+            self.capability.load(load_device_info())
             if self._map_manager:
                 self._map_manager.set_capability(self.capability)
 
